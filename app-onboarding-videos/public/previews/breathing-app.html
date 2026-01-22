@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breathing App Onboarding Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            aspect-ratio: 9/16;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .screen.active {
+            opacity: 1;
+        }
+
+        /* Screen 1: Problem */
+        .screen-1 {
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+
+        .screen-1 h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .screen-1 p {
+            font-size: 1.2rem;
+            text-align: center;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        /* Screen 2: Solution with UI */
+        .screen-2 {
+            background: white;
+            color: #1a202c;
+        }
+
+        .screen-2 h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .breathing-ui {
+            background: rgba(17, 24, 39, 0.95);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(251, 146, 60, 0.3);
+            width: 100%;
+            max-width: 380px;
+            margin-bottom: 16px;
+        }
+
+        .breathing-ui-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .breathing-ui-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #06b6d4, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .breathing-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 16px auto;
+            animation: breathe 6s ease-in-out infinite;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+        }
+
+        .breath-counter {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .breath-counter .number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #fb923c;
+        }
+
+        .breath-counter .label {
+            font-size: 0.8rem;
+            color: rgba(156, 163, 175, 1);
+        }
+
+        /* Screen 3: Social Proof */
+        .screen-3 {
+            background: #48bb78;
+        }
+
+        .screen-3 h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .rating {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .testimonial {
+            font-style: italic;
+            text-align: center;
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 12px;
+        }
+
+        /* Screen 4: App Preview */
+        .screen-4 {
+            background: #f7fafc;
+            color: #1a202c;
+        }
+
+        .screen-4 h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .idle-ui {
+            background: rgba(17, 24, 39, 0.95);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 100%;
+            max-width: 380px;
+            margin-bottom: 16px;
+        }
+
+        .idle-ui p {
+            font-size: 0.9rem;
+            color: rgba(209, 213, 219, 1);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .start-button {
+            background: linear-gradient(to right, #06b6d4, #3b82f6);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Screen 5: CTA */
+        .screen-5 {
+            background: linear-gradient(to bottom, #764ba2, #667eea);
+        }
+
+        .screen-5 h2 {
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .cta-button {
+            background: #48bb78;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .features {
+            text-align: center;
+            font-size: 1rem;
+            line-height: 2;
+            margin-top: 16px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .controls button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .controls button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .info {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">
+        Breathing App Onboarding - 32 seconds (5 screens)
+    </div>
+
+    <div class="video-container">
+        <!-- Screen 1: Problem -->
+        <div class="screen screen-1 active" id="screen1">
+            <h1>Feeling overwhelmed?</h1>
+            <p>Stress affects 70% of people daily.<br>Anxiety doesn't have to control your life.</p>
+        </div>
+
+        <!-- Screen 2: Solution -->
+        <div class="screen screen-2" id="screen2">
+            <h2>Breathe through it</h2>
+            <div class="breathing-ui">
+                <div class="breathing-ui-header">
+                    <div class="breathing-ui-icon">💨</div>
+                    <span style="color: rgba(156, 163, 175, 1); font-size: 13px;">Round 1/2</span>
+                </div>
+                <div class="breath-counter">
+                    <div class="number">15</div>
+                    <div class="label">breaths remaining</div>
+                </div>
+                <div class="breathing-circle"></div>
+                <div style="font-size: 0.9rem; color: rgba(209, 213, 219, 1); text-align: center; margin-bottom: 12px;">
+                    Quick breaths in, slow breaths out. Keep HR under 75.
+                </div>
+                <div style="font-size: 0.8rem; color: rgba(156, 163, 175, 1); text-align: center;">
+                    4-7-8 technique • 5 minutes • No experience needed
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 3: Social Proof -->
+        <div class="screen screen-3" id="screen3">
+            <h2>Join 50,000+ people</h2>
+            <div class="rating">⭐⭐⭐⭐⭐ 4.9</div>
+            <div class="testimonial">
+                "Finally, something that actually works"<br>
+                - Sarah M.
+            </div>
+            <p style="margin-top: 16px;">Reduce anxiety in 5 min/day</p>
+        </div>
+
+        <!-- Screen 4: App Preview -->
+        <div class="screen screen-4" id="screen4">
+            <h2>Real Breathing Exercises</h2>
+            <div class="idle-ui">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                    <div class="breathing-ui-icon">💨</div>
+                    <span style="color: rgba(156, 163, 175, 1); font-size: 13px;">Breathing Exercise</span>
+                </div>
+                <p>Start a breathing session to practice hyperventilation with breath holds.</p>
+                <div class="start-button">▶ Start Session</div>
+            </div>
+            <div class="features">
+                ✓ Guided hyperventilation exercises<br>
+                ✓ Breath hold tracking with O2 monitor<br>
+                ✓ Heart rate monitoring<br>
+                ✓ Session history & progress
+            </div>
+        </div>
+
+        <!-- Screen 5: CTA -->
+        <div class="screen screen-5" id="screen5">
+            <h2>Start your free trial</h2>
+            <div style="text-align: center; margin-bottom: 20px; line-height: 2;">
+                ✓ 7 days free<br>
+                ✓ Cancel anytime<br>
+                ✓ No commitment
+            </div>
+            <div class="cta-button">GET STARTED</div>
+            <p style="margin-top: 24px; opacity: 0.9;">Most popular: $4.99/mo</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="previousScreen()">← Previous</button>
+        <button onclick="nextScreen()">Next →</button>
+        <button onclick="toggleAutoplay()">▶ Autoplay</button>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        const totalScreens = 5;
+        let autoplayInterval = null;
+        let isAutoplaying = false;
+
+        function showScreen(num) {
+            for (let i = 1; i <= totalScreens; i++) {
+                const screen = document.getElementById('screen' + i);
+                screen.classList.remove('active');
+            }
+            document.getElementById('screen' + num).classList.add('active');
+            currentScreen = num;
+        }
+
+        function nextScreen() {
+            const next = currentScreen >= totalScreens ? 1 : currentScreen + 1;
+            showScreen(next);
+        }
+
+        function previousScreen() {
+            const prev = currentScreen <= 1 ? totalScreens : currentScreen - 1;
+            showScreen(prev);
+        }
+
+        function toggleAutoplay() {
+            isAutoplaying = !isAutoplaying;
+            const btn = event.target;
+
+            if (isAutoplaying) {
+                btn.textContent = '⏸ Pause';
+                autoplayInterval = setInterval(() => {
+                    nextScreen();
+                }, 6000); // 6 seconds per screen
+            } else {
+                btn.textContent = '▶ Autoplay';
+                clearInterval(autoplayInterval);
+            }
+        }
+
+        // Keyboard controls
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextScreen();
+            if (e.key === 'ArrowLeft') previousScreen();
+            if (e.key === ' ') {
+                e.preventDefault();
+                toggleAutoplay();
+                if (event.target.tagName !== 'BUTTON') {
+                    const btn = document.querySelector('.controls button:last-child');
+                    toggleAutoplay.call({ target: btn });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UGC App Onboarding Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            aspect-ratio: 9/16;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .screen.active {
+            opacity: 1;
+        }
+
+        /* Screen 1: Problem */
+        .screen-1 {
+            background: #fc8181;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .screen-1 h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .screen-1 .pain-points {
+            margin-top: 24px;
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+
+        /* Screen 2: Solution */
+        .screen-2 {
+            background: #4299e1;
+        }
+
+        .screen-2 h2 {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        .split-screen {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .split-col {
+            flex: 1;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .before {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .after {
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* Screen 3: Social Proof */
+        .screen-3 {
+            background: #48bb78;
+        }
+
+        .screen-3 h2 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-box {
+            background: rgba(255,255,255,0.15);
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            max-width: 380px;
+        }
+
+        .testimonial-box p {
+            font-style: italic;
+            font-size: 1.1rem;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        /* Screen 4: App Demo */
+        .screen-4 {
+            background: #f7fafc;
+            color: #1a202c;
+        }
+
+        .screen-4 h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .ugc-ui {
+            background: rgba(17, 24, 39, 0.95);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            width: 100%;
+            max-width: 380px;
+            margin-bottom: 16px;
+        }
+
+        .ugc-ui-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .ugc-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .script-input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 10px;
+            color: rgba(156, 163, 175, 1);
+            font-size: 0.8rem;
+            min-height: 60px;
+            margin-bottom: 12px;
+        }
+
+        .avatar-selection {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .avatar.selected {
+            border: 2px solid #3b82f6;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        }
+
+        .avatar:not(.selected) {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .generate-btn {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Screen 5: CTA */
+        .screen-5 {
+            background: linear-gradient(to bottom, #3182ce, #2b6cb0);
+        }
+
+        .screen-5 h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .cta-button {
+            background: #48bb78;
+            padding: 20px 40px;
+            border-radius: 16px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .features {
+            text-align: center;
+            font-size: 0.95rem;
+            line-height: 2;
+            margin-top: 20px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .controls button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .controls button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .info {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">
+        UGC App Onboarding - 32 seconds (5 screens)
+    </div>
+
+    <div class="video-container">
+        <!-- Screen 1: Problem -->
+        <div class="screen screen-1 active" id="screen1">
+            <h1>20 HOURS FOR ONE VIDEO?</h1>
+            <p style="text-align: center; font-size: 1.1rem; opacity: 0.95; line-height: 1.6;">
+                Editing UGC content takes forever.<br>
+                Scaling is impossible.
+            </p>
+            <div class="pain-points">
+                ⏱️ 20 hours editing<br>
+                💸 Burnout<br>
+                📉 Stuck at 3 clients
+            </div>
+        </div>
+
+        <!-- Screen 2: Solution -->
+        <div class="screen screen-2" id="screen2">
+            <h2>20 HOURS → 10 MINUTES</h2>
+            <div class="split-screen">
+                <div class="split-col before">
+                    <div style="font-size: 1rem; opacity: 0.8; margin-bottom: 8px;">BEFORE</div>
+                    <div style="font-size: 1.1rem; margin-bottom: 8px;">❌ Timeline cluttered</div>
+                    <div style="font-size: 1.1rem; margin-bottom: 8px;">❌ Manual edits</div>
+                    <div style="font-size: 1.1rem;">❌ Slow rendering</div>
+                </div>
+                <div class="split-col after">
+                    <div style="font-size: 1rem; opacity: 0.8; margin-bottom: 8px;">AFTER</div>
+                    <div style="font-size: 1.1rem; margin-bottom: 8px;">✅ Clean AI output</div>
+                    <div style="font-size: 1.1rem; margin-bottom: 8px;">✅ One-click generation</div>
+                    <div style="font-size: 1.1rem;">✅ Instant results</div>
+                </div>
+            </div>
+            <p style="text-align: center; font-size: 1rem; opacity: 0.95;">
+                AI-powered UGC video generation<br>
+                <span style="font-size: 0.85rem; opacity: 0.8;">No editing skills needed</span>
+            </p>
+        </div>
+
+        <!-- Screen 3: Social Proof -->
+        <div class="screen screen-3" id="screen3">
+            <h2>CREATORS MAKING $3K-$15K/MO</h2>
+            <div class="testimonial-box">
+                <p>"Scaled from 3 to 20 clients in one month"</p>
+                <p style="margin-top: 12px; opacity: 0.9;">- Jessica T.</p>
+            </div>
+            <div style="font-size: 1rem; line-height: 2.2;">
+                ✓ 10x more videos<br>
+                ✓ Higher quality<br>
+                ✓ Happier clients
+            </div>
+        </div>
+
+        <!-- Screen 4: App Demo -->
+        <div class="screen screen-4" id="screen4">
+            <h2>Create UGC Videos in Minutes</h2>
+            <div class="ugc-ui">
+                <div class="ugc-ui-header">
+                    <div class="ugc-icon">🎬</div>
+                    <span style="color: rgba(156, 163, 175, 1); font-size: 12px; font-weight: 500;">
+                        UGC Video Generator
+                    </span>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label style="color: rgba(156, 163, 175, 1); font-size: 11px; display: block; margin-bottom: 4px;">
+                        Your Script
+                    </label>
+                    <div class="script-input">
+                        "This protein powder has changed my life. I've been using it for 3 months now..."
+                    </div>
+                </div>
+                <div style="margin-bottom: 12px;">
+                    <label style="color: rgba(156, 163, 175, 1); font-size: 11px; display: block; margin-bottom: 4px;">
+                        Select AI Avatar
+                    </label>
+                    <div class="avatar-selection">
+                        <div class="avatar selected">👩</div>
+                        <div class="avatar">👨</div>
+                        <div class="avatar">👩‍🦰</div>
+                    </div>
+                </div>
+                <div class="generate-btn">✨ Generate Video</div>
+            </div>
+            <div class="features">
+                ✓ Done in 10 minutes<br>
+                ✓ Professional quality<br>
+                ✓ Ready to post
+            </div>
+        </div>
+
+        <!-- Screen 5: CTA -->
+        <div class="screen screen-5" id="screen5">
+            <h2>5 FREE VIDEOS</h2>
+            <div style="text-align: center; margin-bottom: 24px; line-height: 2.5;">
+                ✓ No credit card required<br>
+                ✓ Cancel anytime<br>
+                ✓ Start now
+            </div>
+            <div class="cta-button">START FREE TRIAL</div>
+            <p style="margin-top: 20px; opacity: 0.95;">$99/mo after 5 videos</p>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="previousScreen()">← Previous</button>
+        <button onclick="nextScreen()">Next →</button>
+        <button onclick="toggleAutoplay()">▶ Autoplay</button>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        const totalScreens = 5;
+        let autoplayInterval = null;
+        let isAutoplaying = false;
+
+        function showScreen(num) {
+            for (let i = 1; i <= totalScreens; i++) {
+                const screen = document.getElementById('screen' + i);
+                screen.classList.remove('active');
+            }
+            document.getElementById('screen' + num).classList.add('active');
+            currentScreen = num;
+        }
+
+        function nextScreen() {
+            const next = currentScreen >= totalScreens ? 1 : currentScreen + 1;
+            showScreen(next);
+        }
+
+        function previousScreen() {
+            const prev = currentScreen <= 1 ? totalScreens : currentScreen - 1;
+            showScreen(prev);
+        }
+
+        function toggleAutoplay() {
+            isAutoplaying = !isAutoplaying;
+            const btn = event.target;
+
+            if (isAutoplaying) {
+                btn.textContent = '⏸ Pause';
+                autoplayInterval = setInterval(() => {
+                    nextScreen();
+                }, 6000); // 6 seconds per screen
+            } else {
+                btn.textContent = '▶ Autoplay';
+                clearInterval(autoplayInterval);
+            }
+        }
+
+        // Keyboard controls
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextScreen();
+            if (e.key === 'ArrowLeft') previousScreen();
+            if (e.key === ' ') {
+                e.preventDefault();
+                toggleAutoplay();
+                if (event.target.tagName !== 'BUTTON') {
+                    const btn = document.querySelector('.controls button:last-child');
+                    toggleAutoplay.call({ target: btn });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

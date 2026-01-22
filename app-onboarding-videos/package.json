@@ -1,0 +1,26 @@
+{
+  "name": "app-onboarding-videos",
+  "version": "1.0.0",
+  "description": "Generate onboarding videos for mobile apps using real app screens",
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render",
+    "compile": "tsc",
+    "breathe": "remotion render BreathingAppOnboarding out/breathing-app.mp4",
+    "ugc": "remotion render UGCAppOnboarding out/ugc-app.mp4",
+    "breathe-preview": "remotion preview BreathingAppOnboarding",
+    "ugc-preview": "remotion preview UGCAppOnboarding"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.272",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.272"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
